@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMİN EMİN EMİN, TUVALET KAĞIDI AL!</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+
+  :root {
+    --rgb1: #ff0080;
+    --rgb2: #00ffff;
+    --rgb3: #ffff00;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #0a0a0a;
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  /* ===== RGB ANIMATIONS ===== */
+  @keyframes rgb-border {
+    0%   { border-color: #ff0000; box-shadow: 0 0 20px #ff0000; }
+    16%  { border-color: #ff8800; box-shadow: 0 0 20px #ff8800; }
+    33%  { border-color: #ffff00; box-shadow: 0 0 20px #ffff00; }
+    50%  { border-color: #00ff00; box-shadow: 0 0 20px #00ff00; }
+    66%  { border-color: #0088ff; box-shadow: 0 0 20px #0088ff; }
+    83%  { border-color: #8800ff; box-shadow: 0 0 20px #8800ff; }
+    100% { border-color: #ff0000; box-shadow: 0 0 20px #ff0000; }
+  }
+  @keyframes rgb-text {
+    0%   { color: #ff0000; text-shadow: 0 0 15px #ff0000; }
+    16%  { color: #ff8800; text-shadow: 0 0 15px #ff8800; }
+    33%  { color: #ffff00; text-shadow: 0 0 15px #ffff00; }
+    50%  { color: #00ff88; text-shadow: 0 0 15px #00ff88; }
+    66%  { color: #0088ff; text-shadow: 0 0 15px #0088ff; }
+    83%  { color: #aa00ff; text-shadow: 0 0 15px #aa00ff; }
+    100% { color: #ff0000; text-shadow: 0 0 15px #ff0000; }
+  }
+  @keyframes rgb-bg {
+    0%   { background: linear-gradient(135deg,#1a0000,#0a0a0a); }
+    25%  { background: linear-gradient(135deg,#001a00,#0a0a0a); }
+    50%  { background: linear-gradient(135deg,#00001a,#0a0a0a); }
+    75%  { background: linear-gradient(135deg,#1a001a,#0a0a0a); }
+    100% { background: linear-gradient(135deg,#1a0000,#0a0a0a); }
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.06); }
+  }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20%     { transform: translateX(-8px) rotate(-1deg); }
+    40%     { transform: translateX(8px) rotate(1deg); }
+    60%     { transform: translateX(-5px); }
+    80%     { transform: translateX(5px); }
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-16px); }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @keyframes fall {
+    from { transform: translateY(-100px) rotate(0deg); opacity:1; }
+    to   { transform: translateY(110vh)  rotate(720deg); opacity:0; }
+  }
+  @keyframes flash-red {
+    0%,100% { background: #0a0a0a; }
+    50%     { background: #330000; }
+  }
+  @keyframes slide-in-left {
+    from { transform: translateX(-120px); opacity: 0; }
+    to   { transform: translateX(0);      opacity: 1; }
+  }
+  @keyframes slide-in-right {
+    from { transform: translateX(120px); opacity: 0; }
+    to   { transform: translateX(0);     opacity: 1; }
+  }
+  @keyframes bounce-in {
+    0%   { transform: scale(0); opacity: 0; }
+    60%  { transform: scale(1.15); }
+    80%  { transform: scale(0.95); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes ticker {
+    from { transform: translateX(100%); }
+    to   { transform: translateX(-100%); }
+  }
+  @keyframes progress-fill {
+    from { width: 0%; }
+    to   { width: 94%; }
+  }
+  @keyframes count-up { }
+  @keyframes neon-flicker {
+    0%,19%,21%,23%,25%,54%,56%,100% { opacity:1; }
+    20%,24%,55% { opacity:0.4; }
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed; top:0; width:100%; z-index:1000;
+    background: rgba(0,0,0,0.92);
+    border-bottom: 2px solid transparent;
+    animation: rgb-border 3s linear infinite;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 64px;
+    backdrop-filter: blur(10px);
+  }
+  .nav-logo {
+    font-size: 1.5rem; font-weight: 900;
+    animation: rgb-text 3s linear infinite;
+    cursor: default;
+  }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    color: #ccc; text-decoration: none; font-weight: 700;
+    font-size: 0.9rem; letter-spacing: 1px;
+    transition: color .3s;
+  }
+  .nav-links a:hover { animation: rgb-text 1s linear infinite; }
+  .nav-btn {
+    background: transparent; border: 2px solid #ff0000;
+    color: #ff0000; padding: 8px 20px; border-radius: 30px;
+    font-family: 'Nunito',sans-serif; font-weight: 900;
+    cursor: pointer; font-size: 0.85rem; letter-spacing: 1px;
+    animation: rgb-border 2s linear infinite;
+    transition: transform .2s;
+  }
+  .nav-btn:hover { transform: scale(1.08); }
+
+  /* ===== TICKER ===== */
+  .ticker-wrap {
+    position: fixed; top:64px; width:100%; z-index:999;
+    background: #111; overflow: hidden; height: 32px;
+    border-bottom: 1px solid #333;
+  }
+  .ticker-text {
+    white-space: nowrap; display: inline-block;
+    animation: ticker 22s linear infinite;
+    line-height: 32px; font-size: 0.82rem; font-weight: 700;
+    animation: rgb-text 3s linear infinite, ticker 22s linear infinite;
+  }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh; padding-top: 100px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    animation: rgb-bg 8s ease-in-out infinite;
+    position: relative; overflow: hidden;
+  }
+  .hero-emoji {
+    font-size: 6rem;
+    animation: float 3s ease-in-out infinite;
+    display: block; margin-bottom: 1rem;
+  }
+  .hero-title {
+    font-size: clamp(2rem, 6vw, 5rem);
+    font-weight: 900; line-height: 1.1;
+    animation: rgb-text 2s linear infinite;
+    margin-bottom: 1rem;
+  }
+  .hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: #aaa; max-width: 680px;
+    margin-bottom: 2.5rem; line-height: 1.6;
+  }
+  .hero-subtitle span { animation: rgb-text 2s linear infinite; font-weight:900; }
+  .hero-cta {
+    display: inline-block; padding: 18px 52px;
+    font-size: 1.3rem; font-weight: 900;
+    border-radius: 60px; cursor: pointer;
+    border: 3px solid transparent;
+    background: linear-gradient(#0a0a0a,#0a0a0a) padding-box,
+                linear-gradient(90deg,#ff0000,#ff8800,#ffff00,#00ff00,#0088ff,#8800ff,#ff0000) border-box;
+    color: #fff; text-decoration: none;
+    animation: pulse 2s ease-in-out infinite;
+    transition: transform .2s; letter-spacing: 2px;
+    font-family: 'Nunito',sans-serif;
+  }
+  .hero-cta:hover { transform: scale(1.1); animation: shake .5s; }
+
+  /* ===== URGENCY BANNER ===== */
+  .urgency-banner {
+    background: #1a0000; border: 2px solid #ff0000;
+    margin: 3rem auto; max-width: 860px;
+    border-radius: 16px; padding: 1.5rem 2rem;
+    animation: rgb-border 2s linear infinite, flash-red 2s ease-in-out infinite;
+    text-align: center;
+  }
+  .urgency-banner h3 {
+    font-size: 1.4rem; font-weight: 900;
+    animation: rgb-text 2s linear infinite;
+    margin-bottom: .5rem;
+  }
+  .urgency-banner p { color: #ddd; font-size: 1rem; }
+
+  /* ===== STOCK BAR ===== */
+  .stock-section {
+    max-width: 860px; margin: 0 auto 3rem;
+    padding: 0 1rem;
+  }
+  .stock-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.9rem; margin-bottom: .5rem;
+    color: #aaa;
+  }
+  .stock-label span { animation: rgb-text 2s linear infinite; font-weight:900; }
+  .stock-bar-bg {
+    width: 100%; height: 18px; background: #222;
+    border-radius: 20px; overflow: hidden;
+    border: 1px solid #444;
+  }
+  .stock-bar-fill {
+    height: 100%; width: 0%;
+    border-radius: 20px;
+    background: linear-gradient(90deg,#ff0000,#ff8800,#ffff00,#00ff00);
+    animation: progress-fill 2s ease-out 1s forwards, rgb-border 2s linear infinite;
+    box-shadow: 0 0 10px #ff8800;
+  }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 5rem 1rem; }
+  .section-title {
+    text-align: center; font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 900; margin-bottom: 3rem;
+    animation: rgb-text 3s linear infinite;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  /* ===== FEATURES GRID ===== */
+  #ozellikler { background: #0d0d0d; }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .feature-card {
+    background: #111; border: 2px solid transparent;
+    border-radius: 16px; padding: 2rem 1.5rem;
+    text-align: center; cursor: pointer;
+    transition: transform .3s;
+    animation: rgb-border 3s linear infinite;
+  }
+  .feature-card:nth-child(2) { animation-delay: .5s; }
+  .feature-card:nth-child(3) { animation-delay: 1s; }
+  .feature-card:nth-child(4) { animation-delay: 1.5s; }
+  .feature-card:hover { transform: translateY(-10px) scale(1.03); }
+  .feature-card .icon { font-size: 3rem; margin-bottom: 1rem; display:block; }
+  .feature-card h3 { font-size: 1.2rem; font-weight: 900; margin-bottom: .75rem; animation: rgb-text 3s linear infinite; }
+  .feature-card p { color: #999; font-size: 0.95rem; line-height: 1.6; }
+
+  /* ===== TESTIMONIALS ===== */
+  #yorumlar { background: #0a0a0a; }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .testimonial-card {
+    background: #111; border-radius: 16px;
+    padding: 1.75rem; border: 1px solid #222;
+    animation: slide-in-left .6s ease both;
+  }
+  .testimonial-card:nth-child(2) { animation-name: bounce-in; animation-delay: .2s; }
+  .testimonial-card:nth-child(3) { animation-name: slide-in-right; animation-delay: .4s; }
+  .stars { color: gold; font-size: 1.2rem; margin-bottom: .75rem; }
+  .testimonial-card p { color: #ccc; font-size: 0.95rem; line-height: 1.7; margin-bottom: 1rem; }
+  .t-author { display: flex; align-items: center; gap: .75rem; }
+  .avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; font-weight: 900;
+    animation: rgb-border 3s linear infinite;
+    border: 2px solid transparent; background: #1a1a1a;
+  }
+  .t-name { font-weight: 700; font-size: .9rem; }
+  .t-role { font-size: .8rem; color: #777; }
+
+  /* ===== PRICING ===== */
+  #fiyatlar { background: #0d0d0d; }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem; align-items: start;
+  }
+  .price-card {
+    background: #111; border-radius: 20px;
+    padding: 2rem 1.75rem;
+    border: 2px solid #222; text-align: center;
+    transition: transform .3s;
+  }
+  .price-card:hover { transform: scale(1.04); }
+  .price-card.featured {
+    border: 3px solid transparent;
+    animation: rgb-border 2s linear infinite;
+    transform: scale(1.05);
+    background: #161616;
+  }
+  .badge {
+    display: inline-block; padding: 4px 14px;
+    background: linear-gradient(90deg,#ff0000,#ff8800);
+    border-radius: 20px; font-size: .75rem; font-weight: 900;
+    margin-bottom: 1rem; letter-spacing:1px;
+    animation: pulse 1.5s infinite;
+  }
+  .price-name { font-size: 1.3rem; font-weight: 900; margin-bottom: .5rem; animation: rgb-text 3s linear infinite; }
+  .price-amount { font-size: 3rem; font-weight: 900; margin: .5rem 0; }
+  .price-amount span { font-size: 1rem; vertical-align: top; margin-top: .8rem; display: inline-block; }
+  .price-desc { color: #888; font-size: .9rem; margin-bottom: 1.5rem; }
+  .price-features { list-style: none; text-align: left; margin-bottom: 1.75rem; }
+  .price-features li { padding: .5rem 0; color: #ccc; font-size: .95rem; }
+  .price-features li::before { content: "✓ "; animation: rgb-text 2s linear infinite; font-weight: 900; }
+  .buy-btn {
+    width: 100%; padding: 14px; border-radius: 40px;
+    font-family: 'Nunito',sans-serif; font-size: 1.1rem;
+    font-weight: 900; cursor: pointer; letter-spacing:1px;
+    border: 2px solid transparent;
+    background: transparent;
+    animation: rgb-border 2s linear infinite;
+    color: #fff; transition: transform .2s;
+  }
+  .buy-btn:hover { transform: scale(1.05); animation: shake .4s, rgb-border 2s linear infinite; }
+  .buy-btn.featured-btn {
+    background: linear-gradient(90deg,#ff0000,#8800ff);
+    border: none; animation: pulse 1.5s infinite;
+  }
+
+  /* ===== COUNTDOWN ===== */
+  #kampanya { background: #0a0a0a; }
+  .countdown-wrapper {
+    text-align: center; max-width: 700px; margin: 0 auto;
+  }
+  .countdown-boxes {
+    display: flex; gap: 1rem; justify-content: center;
+    flex-wrap: wrap; margin: 2rem 0;
+  }
+  .c-box {
+    background: #111; border-radius: 16px;
+    padding: 1.5rem 2rem; min-width: 110px;
+    border: 2px solid transparent;
+    animation: rgb-border 2s linear infinite;
+  }
+  .c-box:nth-child(2) { animation-delay: .5s; }
+  .c-box:nth-child(3) { animation-delay: 1s; }
+  .c-box:nth-child(4) { animation-delay: 1.5s; }
+  .c-number {
+    font-size: 3rem; font-weight: 900;
+    display: block; line-height: 1;
+    animation: rgb-text 2s linear infinite;
+  }
+  .c-label { font-size: .85rem; color: #888; margin-top: .3rem; display:block; }
+
+  /* ===== WHY BUY ===== */
+  #neden { background: #0d0d0d; }
+  .reasons-list { max-width: 800px; margin: 0 auto; }
+  .reason-item {
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    background: #111; border-radius: 16px;
+    padding: 1.5rem; margin-bottom: 1rem;
+    border: 1px solid #222;
+    animation: slide-in-left .5s ease both;
+    cursor: pointer; transition: border-color .3s;
+  }
+  .reason-item:nth-child(even) { animation-name: slide-in-right; }
+  .reason-item:hover { border-color: transparent; animation: rgb-border 2s linear infinite; }
+  .reason-num {
+    font-size: 2.5rem; font-weight: 900; min-width: 50px;
+    text-align: center; animation: rgb-text 2s linear infinite;
+  }
+  .reason-text h4 { font-size: 1.1rem; font-weight: 900; margin-bottom: .4rem; }
+  .reason-text p { color: #999; line-height: 1.6; font-size: .95rem; }
+
+  /* ===== QUIZ ===== */
+  #quiz { background: #0a0a0a; }
+  .quiz-box {
+    max-width: 620px; margin: 0 auto;
+    background: #111; border-radius: 20px;
+    padding: 2.5rem; border: 2px solid transparent;
+    animation: rgb-border 3s linear infinite;
+  }
+  .quiz-q { font-size: 1.2rem; font-weight: 700; margin-bottom: 1.5rem; color: #eee; }
+  .quiz-options { display: flex; flex-direction: column; gap: .75rem; }
+  .quiz-opt {
+    padding: 1rem 1.5rem; background: #1a1a1a;
+    border-radius: 12px; cursor: pointer;
+    border: 1px solid #333; color: #ccc;
+    font-family: 'Nunito',sans-serif; font-size: 1rem;
+    text-align: left; transition: all .2s;
+  }
+  .quiz-opt:hover { background: #222; border-color: transparent; animation: rgb-border 1s linear infinite; color: #fff; }
+  .quiz-result { text-align: center; padding-top: 1rem; }
+  .quiz-result h3 { font-size: 1.5rem; font-weight: 900; animation: rgb-text 2s linear infinite; margin-bottom: .75rem; }
+  .quiz-result p { color: #ccc; margin-bottom: 1.5rem; }
+
+  /* ===== FAQ ===== */
+  #sss { background: #0d0d0d; }
+  .faq-list { max-width: 780px; margin: 0 auto; }
+  .faq-item {
+    background: #111; border-radius: 14px;
+    margin-bottom: .75rem; overflow: hidden;
+    border: 1px solid #222;
+    transition: border-color .3s;
+  }
+  .faq-item:hover { border-color: transparent; animation: rgb-border 2s linear infinite; }
+  .faq-q {
+    padding: 1.25rem 1.5rem; cursor: pointer;
+    display: flex; justify-content: space-between;
+    align-items: center; font-weight: 700;
+    font-size: 1rem; user-select: none;
+  }
+  .faq-q .arrow { transition: transform .3s; font-size: 1.2rem; animation: rgb-text 3s linear infinite; }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height .4s ease, padding .4s;
+    color: #999; font-size: .95rem; line-height: 1.7;
+    padding: 0 1.5rem;
+  }
+  .faq-item.open .faq-a { max-height: 200px; padding: 0 1.5rem 1.25rem; }
+  .faq-item.open .arrow { transform: rotate(180deg); }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    display: none; position: fixed; inset:0;
+    background: rgba(0,0,0,0.85); z-index: 9999;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(6px);
+  }
+  .modal-overlay.show { display: flex; }
+  .modal-box {
+    background: #111; border-radius: 24px;
+    padding: 2.5rem; max-width: 500px; width: 92%;
+    border: 3px solid transparent;
+    animation: rgb-border 2s linear infinite, bounce-in .5s ease;
+    text-align: center; position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1.25rem;
+    background: none; border: none; color: #888;
+    font-size: 1.5rem; cursor: pointer; font-family: inherit;
+  }
+  .modal-close:hover { color: #fff; }
+  .modal-emoji { font-size: 4rem; margin-bottom: 1rem; animation: float 2s infinite; }
+  .modal-title { font-size: 1.8rem; font-weight: 900; animation: rgb-text 2s linear infinite; margin-bottom: .75rem; }
+  .modal-text { color: #bbb; line-height: 1.7; margin-bottom: 1.75rem; }
+
+  /* ===== FALLING EMOJIS ===== */
+  .falling-emoji {
+    position: fixed; pointer-events: none;
+    font-size: 2rem; z-index: 9998;
+    animation: fall linear forwards;
+  }
+
+  /* ===== NOTIFICATION ===== */
+  .notif {
+    position: fixed; bottom: 1.5rem; right: 1.5rem;
+    background: #111; border-radius: 14px;
+    padding: 1rem 1.5rem; z-index: 9997;
+    border: 2px solid transparent;
+    animation: rgb-border 2s linear infinite, bounce-in .4s ease;
+    max-width: 320px; font-size: .9rem;
+    display: none;
+  }
+  .notif.show { display: block; }
+  .notif strong { animation: rgb-text 2s linear infinite; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #050505; padding: 3rem 1rem;
+    text-align: center; border-top: 2px solid transparent;
+    animation: rgb-border 3s linear infinite;
+  }
+  .footer-logo { font-size: 2rem; font-weight: 900; animation: rgb-text 3s linear infinite; margin-bottom: .5rem; }
+  footer p { color: #555; font-size: .9rem; margin-top: .5rem; }
+
+  /* ===== PROGRESS INDICATOR ===== */
+  #progress-bar {
+    position: fixed; top: 0; left: 0;
+    height: 4px; z-index: 2000;
+    background: linear-gradient(90deg,#ff0000,#ffff00,#00ff00,#0088ff,#8800ff);
+    transition: width .1s;
+  }
+
+  /* ===== MOBILE MENU ===== */
+  .hamburger {
+    display: none; background: none; border: none;
+    color: #fff; font-size: 1.8rem; cursor: pointer;
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: block; }
+    nav { padding: 0 1rem; }
+  }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== EMİN SPECIAL BANNER ===== */
+  .emin-banner {
+    background: #1a0022;
+    border: 3px solid transparent;
+    animation: rgb-border 1.5s linear infinite, pulse 2s infinite;
+    border-radius: 20px; max-width: 860px;
+    margin: 0 auto 3rem; padding: 2rem;
+    text-align: center;
+  }
+  .emin-name {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 900;
+    animation: rgb-text 1s linear infinite, neon-flicker 4s infinite;
+    display: block; margin-bottom: .5rem;
+  }
+  .emin-sub { color: #ccc; font-size: 1.1rem; }
+
+  /* ===== SCROLL TO TOP ===== */
+  #back-top {
+    position: fixed; bottom: 5rem; right: 1.5rem;
+    width: 50px; height: 50px; border-radius: 50%;
+    background: #111; border: 2px solid transparent;
+    animation: rgb-border 2s linear infinite;
+    cursor: pointer; font-size: 1.4rem;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 500; transition: transform .2s; color: #fff;
+    font-family: inherit;
+  }
+  #back-top:hover { transform: scale(1.15); }
+
+  /* galeri */
+  #galeri { background: #0a0a0a; }
+  .galeri-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+  .galeri-item {
+    background: #111; border-radius: 16px;
+    aspect-ratio: 1; display: flex;
+    flex-direction: column; align-items: center;
+    justify-content: center; font-size: 4rem;
+    border: 2px solid transparent; cursor: pointer;
+    transition: transform .3s;
+    animation: rgb-border 3s linear infinite;
+  }
+  .galeri-item:nth-child(even) { animation-delay: 1.5s; }
+  .galeri-item:hover { transform: scale(1.08) rotate(3deg); }
+  .galeri-item span { font-size: .85rem; margin-top: .5rem; color: #aaa; font-weight: 700; }
+
+  /* sound wave visual */
+  .sound-bars {
+    display: flex; gap: 4px; align-items: flex-end;
+    height: 40px; margin: 1rem auto; justify-content: center;
+  }
+  .bar {
+    width: 6px; border-radius: 3px;
+    background: linear-gradient(180deg,#ff0000,#8800ff);
+    animation: sound-bar var(--dur,.5s) ease-in-out infinite alternate;
+  }
+  @keyframes sound-bar {
+    from { height: 4px; }
+    to   { height: var(--h,30px); }
+  }
+
+  .separator {
+    height: 2px; margin: 0;
+    background: linear-gradient(90deg,transparent,#ff0000,#ffff00,#00ff88,#0088ff,#8800ff,transparent);
+    animation: none;
+  }
+
+  /* meter widget */
+  .meter-wrap { max-width: 640px; margin: 0 auto; }
+  .meter-track { background: #222; height: 40px; border-radius: 40px; overflow:hidden; margin-bottom: 1rem; position:relative; }
+  .meter-fill {
+    height: 100%; border-radius: 40px;
+    background: linear-gradient(90deg,#00ff00,#ffff00,#ff8800,#ff0000);
+    transition: width .3s; display:flex; align-items:center; justify-content:flex-end; padding-right:12px;
+    font-weight:900; font-size:.9rem; color:#000; min-width:50px;
+  }
+  .meter-label { color:#888; font-size:.85rem; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="progress-bar" style="width:0%"></div>
+
+<!-- Navbar -->
+<nav>
+  <div class="nav-logo">🧻 TüvaletKrali</div>
+  <ul class="nav-links">
+    <li><a href="#ozellikler">Özellikler</a></li>
+    <li><a href="#fiyatlar">Fiyatlar</a></li>
+    <li><a href="#yorumlar">Yorumlar</a></li>
+    <li><a href="#kampanya">Kampanya</a></li>
+    <li><a href="#sss">SSS</a></li>
+  </ul>
+  <button class="nav-btn" onclick="openModal()">🧻 HEMEN AL</button>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+</nav>
+
+<!-- Ticker -->
+<div class="ticker-wrap">
+  <span class="ticker-text">
+    🧻 EMİN TUVALET KAĞIDI ALMALI! &nbsp;•&nbsp; 🔥 SON 6 ADET KALDI! &nbsp;•&nbsp; ⚡ %50 İNDİRİM SADECE BUGÜN! &nbsp;•&nbsp;
+    🧻 EMİN TUVALET KAĞIDI ALMALI! &nbsp;•&nbsp; 💀 STOK BİTİYOR! &nbsp;•&nbsp; 🚨 EMİN ALARM: TUVALET KAĞIDI ACIL! &nbsp;•&nbsp;
+    🏆 TÜRKİYE'NİN 1 NUMARALI TUVALET KAĞIDI! &nbsp;•&nbsp; 🧻 EMİN'İN HAYATI TUVALET KAĞIDINA BAĞLI! &nbsp;•&nbsp;
+  </span>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <span class="hero-emoji">🧻</span>
+  <h1 class="hero-title">EMİN,<br>TUVALET KAĞIDI<br>ALMALISIN!</h1>
+  <p class="hero-subtitle">Seni seviyoruz ama gerçeği söylememiz gerekiyor:<br><span>Tuvalet kağıdısız bir hayat, hayat değildir.</span></p>
+  <div class="emin-banner">
+    <span class="emin-name">🚨 EMİN! 🚨</span>
+    <p class="emin-sub">Bu site özellikle <strong>SENİN İÇİN</strong> tasarlandı. Tuvalet kağıdı almadan bu sayfadan çıkman <em>mümkün değil.</em></p>
+  </div>
+  <a href="#fiyatlar" class="hero-cta">🧻 ŞIMDI SATIN AL!</a>
+
+  <!-- Stock Bar -->
+  <div class="stock-section" style="width:100%; margin-top:3rem;">
+    <div class="stock-label">
+      <span>Stok Durumu:</span>
+      <span>SADECE 6 ADET KALDI!</span>
+    </div>
+    <div class="stock-bar-bg">
+      <div class="stock-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- Urgency Banner -->
+  <div class="urgency-banner reveal">
+    <h3>⚠️ EMİN DİKKAT ET! ⚠️</h3>
+    <p>Son 2 saatte <strong>47 kişi</strong> bu sayfayı görüntülüyor. 3 kişi sepete ekledi. Sen ne bekliyorsun? Tuvalet kağıdın <em>bekleyemez!</em></p>
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<!-- ÖZELLIKLER -->
+<section id="ozellikler">
+  <div class="container">
+    <h2 class="section-title reveal">✨ Neden Bizim Tuvalet Kağıdı?</h2>
+    <div class="features-grid">
+      <div class="feature-card reveal" onclick="showNotif('3 katlı yumuşaklık seni bekliyor, Emin!')">
+        <span class="icon">🪶</span>
+        <h3>3 Katlı Ultra Yumuşak</h3>
+        <p>Derinizin hak ettiği hassasiyet. Her dokunuş bir bulut kucaklaması gibi. Emin bunu hak ediyor.</p>
+      </div>
+      <div class="feature-card reveal" onclick="showNotif('Mega rulolar = daha az panik, daha fazla güven!')">
+        <span class="icon">💪</span>
+        <h3>Mega Rulo – 2x Uzun</h3>
+        <p>Normal rulonun 2 katı uzunluğunda! Bir daha "bitti mi?" diye endişelenmeyeceksin, Emin.</p>
+      </div>
+      <div class="feature-card reveal" onclick="showNotif('Bambu = çevre dostu, Emin!')">
+        <span class="icon">🌿</span>
+        <h3>%100 Geri Dönüştürülmüş</h3>
+        <p>Hem temizleniyorsun hem de gezegeni koruyorsun. Çevreci Emin, süper Emin!</p>
+      </div>
+      <div class="feature-card reveal" onclick="showNotif('Hızlı kargo ile yarın elinizde olacak!')">
+        <span class="icon">🚀</span>
+        <h3>Aynı Gün Kargo</h3>
+        <p>Sabah sipariş ver, akşam teslim al. Tuvalet kağıdın bir gün bile bekleyemez, biz biliyoruz.</p>
+      </div>
+      <div class="feature-card reveal" onclick="showNotif('Para iadesi garantisi var, risk yok!')">
+        <span class="icon">🛡️</span>
+        <h3>30 Gün Para İadesi</h3>
+        <p>Beğenmezsen paranı geri alırsın. Ama beğenmemen imkansız. Sözümüz bu, Emin.</p>
+      </div>
+      <div class="feature-card reveal" onclick="showNotif('5000+ mutlu müşteri seni bekliyor!')">
+        <span class="icon">⭐</span>
+        <h3>5.000+ Memnun Müşteri</h3>
+        <p>Herkes aldı, herkes memnun. Sadece Emin hala düşünüyor. Bu durumu düzeltelim!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<!-- GALERİ -->
+<section id="galeri">
+  <div class="container">
+    <h2 class="section-title reveal">🧻 Ürün Koleksiyonumuz</h2>
+    <div class="galeri-grid">
+      <div class="galeri-item reveal" onclick="openModal()">🧻<span>Klasik Yumuşak</span></div>
+      <div class="galeri-item reveal" onclick="openModal()">🫧<span>Ultra Kabarık</span></div>
+      <div class="galeri-item reveal" onclick="openModal()">🌸<span>Çiçek Kokulu</span></div>
+      <div class="galeri-item reveal" onclick="openModal()">💎<span>Lüks Premium</span></div>
+      <div class="galeri-item reveal" onclick="openModal()">🌿<span>Bambu Doğal</span></div>
+      <div class="galeri-item reveal" onclick="openModal()">🎁<span>Hediye Paketi</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<!-- NEDEN BUY -->
+<section id="neden">
+  <div class="container">
+    <h2 class="section-title reveal">🔥 Emin'in Tuvalet Kağıdı Alması İçin<br>10 Neden</h2>
+    <div class="reasons-list">
+      <div class="reason-item reveal">
+        <div class="reason-num">01</div>
+        <div class="reason-text">
+          <h4>Stok Her An Bitebilir</h4>
+          <p>Şu an 6 adet kaldı. Yarın baktığında "0 adet" yazıyorsa ve tuvalette mahsur kalırsan, biz uyarmıştık, Emin.</p>
+        </div>
+      </div>
+      <div class="reason-item reveal">
+        <div class="reason-num">02</div>
+        <div class="reason-text">
+          <h4>Tüm Komşuların Aldı</h4>
+          <p>304 numaralı daire, 305, 306... Hepsi aldı. Sadece Emin'in evinde tuvalet kağıdı yok. Bu kabul edilemez.</p>
+        </div>
+      </div>
+      <div class="reason-item reveal">
+        <div class="reason-num">03</div>
+        <div class="reason-text">
+          <h4>Misafir Geldiğinde Ne Yapacaksın?</h4>
+          <p>Annen, sevgilinin ailesi, arkadaşların... Hepsi tuvalete girer ve orada seni yargılar. Buna izin verme!</p>
+        </div>
+      </div>
+      <div class="reason-item reveal">
+        <div class="reason-num">04</div>
+        <div class="reason-text">
+          <h4>Deprem Çantana Koymadın mı?</h4>
+          <p>Su: var. Konserve: var. Tuvalet kağıdı: YOK. Emin, afetlerde hijyen de önemli. Hemen al.</p>
+        </div>
+      </div>
+      <div class="reason-item reveal">
+        <div class="reason-num">05</div>
+        <div class="reason-text">
+          <h4>Fiyatlar Yarın %30 Artıyor</h4>
+          <p>Enflasyon gerçek, Emin. Bugün 89 TL olan ürün yarın 115 TL olacak. Tasarrufunu şimdi yap.</p>
+        </div>
+      </div>
+      <div class="reason-item reveal">
+        <div class="reason-num">06</div>
+        <div class="reason-text">
+          <h4>Islak Mendil Tuvalet Kağıdı Değildir</h4>
+          <p>Islak mendil güzel ama borular için felaket. Hem kendin hem borular için tuvalet kağıdı al, Emin.</p>
+        </div>
+      </div>
+      <div class="reason-item reveal">
+        <div class="reason-num">07</div>
+        <div class="reason-text">
+          <h4>Pişmanlık Garanti</h4>
+          <p>Almadığında pişman olacaksın. Aldığında asla pişman olmayacaksın. Matematik basit, Emin.</p>
+        </div>
+      </div>
+      <div class="reason-item reveal">
+        <div class="reason-num">08</div>
+        <div class="reason-text">
+          <h4>Sevdiklerini Düşün</h4>
+          <p>Evinde kalan misafirler için de alabilirsin. "Tuvalet kağıdı bitti" demek zorunda kalmak = utanç.</p>
+        </div>
+      </div>
+      <div class="reason-item reveal">
+        <div class="reason-num">09</div>
+        <div class="reason-text">
+          <h4>Ödül Puanı Kazanırsın</h4>
+          <p>Her alışverişte puan kazanırsın. 500 puan = 1 rulo ücretsiz tuvalet kağıdı. Çemberi kapatıyoruz!</p>
+        </div>
+      </div>
+      <div class="reason-item reveal">
+        <div class="reason-num">10</div>
+        <div class="reason-text">
+          <h4>Çünkü Bu Siteyi Açtın</h4>
+          <p>Tesadüf diye bir şey yoktur, Emin. Bu siteyi açman bir işaret. İçgüdülerine güven. SATIN AL.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<!-- COUNTDOWN -->
+<section id="kampanya">
+  <div class="container">
+    <div class="countdown-wrapper">
+      <h2 class="section-title reveal">⏳ FLASH KAMPANYA BİTİŞİNE KALAN SÜRE</h2>
+      <div class="sound-bars">
+        <div class="bar" style="--h:12px;--dur:.4s;animation-delay:0s"></div>
+        <div class="bar" style="--h:28px;--dur:.5s;animation-delay:.1s"></div>
+        <div class="bar" style="--h:36px;--dur:.3s;animation-delay:.15s"></div>
+        <div class="bar" style="--h:20px;--dur:.6s;animation-delay:.2s"></div>
+        <div class="bar" style="--h:32px;--dur:.4s;animation-delay:.05s"></div>
+        <div class="bar" style="--h:14px;--dur:.35s;animation-delay:.3s"></div>
+        <div class="bar" style="--h:38px;--dur:.55s;animation-delay:.1s"></div>
+        <div class="bar" style="--h:24px;--dur:.45s;animation-delay:.25s"></div>
+      </div>
+      <div class="countdown-boxes">
+        <div class="c-box"><span class="c-number" id="cd-h">05</span><span class="c-label">SAAT</span></div>
+        <div class="c-box"><span class="c-number" id="cd-m">59</span><span class="c-label">DAKİKA</span></div>
+        <div class="c-box"><span class="c-number" id="cd-s">59</span><span class="c-label">SANİYE</span></div>
+      </div>
+      <p style="color:#aaa; margin-bottom: 2rem;">Bu süre dolduğunda <strong style="animation:rgb-text 2s linear infinite;display:inline-block">%50 indirim</strong> sona erecek. Emin, düşünme vaktin yok!</p>
+      <a href="#fiyatlar" class="hero-cta" style="font-size:1.1rem; padding:14px 40px;">🔥 İNDİRİMDEN YARARLAN</a>
+    </div>
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<!-- FİYATLAR -->
+<section id="fiyatlar">
+  <div class="container">
+    <h2 class="section-title reveal">💰 Fiyatlar (Emin İçin Özel)</h2>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="price-name">Başlangıç Paketi</div>
+        <div class="price-amount"><span>₺</span>89</div>
+        <div class="price-desc">6'lı paket — Yeni başlayanlar için</div>
+        <ul class="price-features">
+          <li>6 rulo mega boy</li>
+          <li>3 katlı yumuşaklık</li>
+          <li>Ücretsiz kargo</li>
+          <li>30 gün garanti</li>
+        </ul>
+        <button class="buy-btn" onclick="openModal()">SEPETE EKLE</button>
+      </div>
+
+      <div class="price-card featured reveal">
+        <div class="badge">🔥 EMİN'İN TERCİHİ</div>
+        <div class="price-name">Aile Paketi</div>
+        <div class="price-amount"><span>₺</span>149</div>
+        <div class="price-desc">24'lü paket — En çok satılan!</div>
+        <ul class="price-features">
+          <li>24 rulo mega boy</li>
+          <li>3 katlı ultra premium</li>
+          <li>Hızlı kargo</li>
+          <li>30 gün garanti</li>
+          <li>+100 puan hediye</li>
+          <li>Özel kutulama</li>
+        </ul>
+        <button class="buy-btn featured-btn" onclick="openModal()">🧻 HEMEN SATIN AL</button>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="price-name">Yıllık Depo</div>
+        <div class="price-amount"><span>₺</span>399</div>
+        <div class="price-desc">96'lı paket — Yıl boyu endişesiz</div>
+        <ul class="price-features">
+          <li>96 rulo mega boy</li>
+          <li>Lüks premium kalite</li>
+          <li>Öncelikli kargo</li>
+          <li>1 yıl garanti</li>
+          <li>+500 puan hediye</li>
+          <li>Hediye çeki</li>
+        </ul>
+        <button class="buy-btn" onclick="openModal()">SEPETE EKLE</button>
+      </div>
+    </div>
+
+    <!-- ihtiyaç ölçer -->
+    <div class="meter-wrap" style="margin-top:3rem;" id="ihtiyac">
+      <h3 style="text-align:center; margin-bottom:1.5rem; animation: rgb-text 3s linear infinite; font-size:1.4rem; font-weight:900;">📊 Emin'in Tuvalet Kağıdı İhtiyaç Ölçeri</h3>
+      <label style="color:#aaa; font-size:.9rem;">Kaç kişilik hane? <span id="kisi-val" style="color:#fff;font-weight:700">6</span> kişi</label>
+      <input type="range" min="1" max="8" value="2" id="kisi-slider" style="width:100%;margin:.5rem 0 1.5rem;">
+      <label style="color:#aaa; font-size:.9rem;">Aylık kullanım sıklığı: <span id="sik-val" style="color:#fff;font-weight:700">Yüksek</span></label>
+      <input type="range" min="1" max="3" value="2" id="sik-slider" style="width:100%;margin:.5rem 0 1.5rem;">
+      <div class="meter-track">
+        <div class="meter-fill" id="ihtiyac-fill" style="width:50%">
+          <span id="ihtiyac-text">96 rulo MEGA BOY!/ay</span>
+        </div>
+      </div>
+      <div class="meter-label"><span>Az</span><span>Orta</span><span>Çok</span></div>
+      <p id="ihtiyac-tavsiye" style="text-align:center;color:#aaa;margin-top:.75rem;font-size:.9rem;">
+        Emin, sana <strong>MEGA ULTRA Paketi</strong> öneriyoruz — tam ihtiyacın kadar!
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<!-- YORUMLAR -->
+<section id="yorumlar">
+  <div class="container">
+    <h2 class="section-title reveal">💬 Mutlu Müşterilerimiz</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Hayatımı kurtardı. Gerçekten. Bir gece misafirim geldi, tuvalette tuvalet kağıdı bitmişti. O günden sonra hiç bitmemesi için her ay sipariş veriyorum!"</p>
+        <div class="t-author">
+          <div class="avatar">AY</div>
+          <div><div class="t-name">Ayşe Y.</div><div class="t-role">İstanbul • 2 ay önce</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Emin gibi ben de şüpheliydim ama aldım ve pişman olmadım. Bu tuvalet kağıdı yumuşacık ve dayanıklı. Artık başka marka düşünemiyorum bile."</p>
+        <div class="t-author">
+          <div class="avatar">MK</div>
+          <div><div class="t-name">Mehmet K.</div><div class="t-role">Ankara • 5 ay önce</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"96'lı aldım, tüm yıl hiç endişelenmeden geçirdim. Fiyat/performans 10/10. Emin'e de almasını şiddetle tavsiye ediyorum!"</p>
+        <div class="t-author">
+          <div class="avatar">ZA</div>
+          <div><div class="t-name">Zeynep A.</div><div class="t-role">İzmir • 1 ay önce</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="container">
+    <h2 class="section-title reveal">🧠 Emin'e Özel Test</h2>
+    <div class="quiz-box reveal">
+      <div id="quiz-content">
+        <p class="quiz-q">Soru 1/3: Evin tuvaletinde şu an tuvalet kağıdı var mı?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="nextQ(1,'a')">✅ Evet, var</button>
+          <button class="quiz-opt" onclick="nextQ(1,'b')">❌ Hayır, bitmek üzere</button>
+          <button class="quiz-opt" onclick="nextQ(1,'c')">🤔 Emin değilim</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<!-- SSS -->
+<section id="sss">
+  <div class="container">
+    <h2 class="section-title reveal">❓ Sıkça Sorulan Sorular</h2>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">Neden bu kadar ısrarcısınız ki? <span class="arrow">▼</span></div>
+        <div class="faq-a">Çünkü Emin'i önemsiyoruz. Tuvalet kağıdısız bir an bile yaşamasına gönlümüz razı olmaz. Bu ısrar sevgiden geliyor.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">Kargo ne kadar sürer? <span class="arrow">▼</span></div>
+        <div class="faq-a">Aynı gün kargo seçeneğimizle siparişiniz akşama kadar kapınızda. Emin beklemez, biz de bekletmeyiz!</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">Tuvalet kağıdı olmadan yaşanmaz mı? <span class="arrow">▼</span></div>
+        <div class="faq-a">Teknik olarak yaşanır ama Emin için tavsiye etmiyoruz. Konfor, hijyen ve özgüven için tuvalet kağıdı şarttır.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">Abonelik sistemi var mı? <span class="arrow">▼</span></div>
+        <div class="faq-a">Evet! Her ay otomatik sipariş oluşturuyoruz. Bir kez kurarsın, hayatın boyunca tuvalet kağıdı endişen olmaz.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">Hediye olarak alabilir miyim? <span class="arrow">▼</span></div>
+        <div class="faq-a">Kesinlikle! Tuvalet kağıdı en pratik ve değerli hediyedir. "Seni önemsiyorum" demenin en hijyenik yolu.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">Emin neden hala almadı? <span class="arrow">▼</span></div>
+        <div class="faq-a">Bu sorunun cevabını biz de bilmiyoruz. Ama siz biliyorsunuz. Hemen alın, bu gizemi birlikte çözelim.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🧻 TüvaletKrali</div>
+  <p>Türkiye'nin en ısrarcı tuvalet kağıdı markası</p>
+  <p style="margin-top:.5rem; font-size:.8rem;">© 2024 TüvaletKrali. Emin için kuruldu. Emin için yaşıyor.</p>
+  <p style="margin-top:1rem; animation: rgb-text 3s linear infinite; font-weight:900; font-size:1rem;">EMİN, HALA OKUYORSUN DEMEK KI? 🧻 ALIYOR MUSUN?</p>
+</footer>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-emoji">🧻</div>
+    <div class="modal-title">EMİN, KARAR VERME VAKTI!</div>
+    <p class="modal-text">
+      Bu ürünü 47 kişi şu an inceliyor.<br>
+      Son <strong>6 adet</strong> kaldı.<br>
+      Kampanya <strong>5 saat 59 dakika</strong> sonra bitiyor.<br><br>
+      <em>Ama asıl mesele şu: Tuvalette kağıt bitmeden hayat durmaz. Hemen al!</em>
+    </p>
+    <a href="https://www.trendyol.com/sr?q=tuvalet+kağıdı" target="_blank" class="hero-cta" style="font-size:1rem; padding:14px 36px; display:inline-block; text-decoration:none;">
+      🛒 SEPETE EKLE — %50 İNDİRİMLİ
+    </a>
+    <p style="font-size:.8rem; color:#666; margin-top:1rem;">30 gün para iade garantisi • Ücretsiz kargo</p>
+  </div>
+</div>
+
+<!-- Notification -->
+<div class="notif" id="notif">
+  <strong>🧻 Emin dikkat!</strong><br>
+  <span id="notif-text">Yeni bir kişi sipariş verdi, stok azalıyor!</span>
+</div>
+
+<!-- Back to Top -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- Falling Emojis Container -->
+<div id="falling-container"></div>
+
+<script>
+// ======= PROGRESS BAR =======
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+});
+
+// ======= COUNTDOWN =======
+let total = 5 * 3600 + 59 * 60 + 59;
+setInterval(() => {
+  if (total <= 0) { total = 5 * 3600 + 59 * 60 + 59; return; }
+  total--;
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+}, 1000);
+
+// ======= SCROLL REVEAL =======
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ======= FAQ =======
+function toggleFaq(el) {
+  const item = el.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ======= MODAL =======
+function openModal() {
+  document.getElementById('modal').classList.add('show');
+  spawnEmojis();
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+document.getElementById('modal').addEventListener('click', (e) => {
+  if(e.target === document.getElementById('modal')) closeModal();
+});
+
+// ======= NOTIFICATION =======
+const notifMessages = [
+  "Haluk Ankara'dan sepete ekledi!",
+  "Stokta sadece 6 adet kaldı!",
+  "Ayşe İstanbul'dan sipariş verdi!",
+  "Fiyatlar yarın artıyor, son şans!",
+  "47 kişi şu an bu sayfada!",
+  "Mehmet az önce 96'lı paket aldı!",
+  "EMİN, arkadaşın da baktı ve aldı!",
+  "Son 3 saatte 12 sipariş verildi!"
+];
+let notifIdx = 0;
+function showNotif(msg) {
+  const el = document.getElementById('notif');
+  document.getElementById('notif-text').textContent = msg || notifMessages[notifIdx % notifMessages.length];
+  notifIdx++;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 4000);
+}
+setInterval(() => showNotif(), 8000);
+
+// ======= FALLING EMOJIS =======
+function spawnEmojis() {
+  const emojis = ['🧻','🧻','🧻','✨','💫','🔥','⚡','🎉'];
+  for(let i=0; i<18; i++) {
+    const el = document.createElement('div');
+    el.className = 'falling-emoji';
+    el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.top = '-60px';
+    el.style.animationDuration = (1.5 + Math.random()*2) + 's';
+    el.style.animationDelay = Math.random() * 1 + 's';
+    el.style.fontSize = (1.5 + Math.random()*2) + 'rem';
+    document.getElementById('falling-container').appendChild(el);
+    setTimeout(() => el.remove(), 4000);
+  }
+}
+
+// ======= QUIZ =======
+const quizData = [
+  {
+    q: "Soru 2/3: Tuvalet kağıdının en önemli özelliği nedir?",
+    opts: ["Yumuşaklık","Dayanıklılık","Her ikisi de","Fiyat"]
+  },
+  {
+    q: "Soru 3/3: Ne sıklıkta tuvalet kağıdı satın alıyorsun?",
+    opts: ["Her hafta","Her ay","Bitince","Zaten almıyorum..."]
+  }
+];
+let qStep = 0;
+let wrongAnswer = false;
+function nextQ(step, ans) {
+  if (step === 1 && ans === 'a') {
+    document.getElementById('quiz-content').innerHTML = `
+      <div class="quiz-result">
+        <h3>Emin, sana güveniyoruz!</h3>
+        <p>Ama "var" dediğin tuvalet kağıdı ne zaman bitecek? <em>Yedek almak hiç akıllıca olmaz mı?</em></p>
+        <button class="buy-btn featured-btn" style="width:100%;padding:14px;border-radius:40px;margin-top:1rem;cursor:pointer" onclick="openModal()">🧻 Yedek Al!</button>
+      </div>`;
+    return;
+  }
+  if (step === 1) {
+    qStep = 0;
+    showNextQuizQ();
+    return;
+  }
+  if (step === 2) {
+    if (qStep < quizData.length - 1) { qStep++; showNextQuizQ(); return; }
+    document.getElementById('quiz-content').innerHTML = `
+      <div class="quiz-result">
+        <h3>🎯 Sonuç: EMİN TUVALET KAĞIDI ALMALI!</h3>
+        <p>Test analizi tamamlandı. Algoritmamız kesin bir sonuca ulaştı: Emin'in hayatında tuvalet kağıdına <strong>acil ihtiyaç</strong> var. Bilim bunu söylüyor.</p>
+        <button class="buy-btn featured-btn" style="width:100%;padding:14px;border-radius:40px;margin-top:1rem;cursor:pointer;font-family:Nunito,sans-serif;font-size:1.1rem;" onclick="openModal()">🧻 HEMEN SATIN AL!</button>
+      </div>`;
+    spawnEmojis();
+  }
+}
+function showNextQuizQ() {
+  const d = quizData[qStep];
+  document.getElementById('quiz-content').innerHTML = `
+    <p class="quiz-q">${d.q}</p>
+    <div class="quiz-options">
+      ${d.opts.map(o => `<button class="quiz-opt" onclick="nextQ(2,'x')">${o}</button>`).join('')}
+    </div>`;
+}
+
+// ======= IHTIYAÇ ÖLÇER =======
+const kisiSlider = document.getElementById('kisi-slider');
+const sikSlider  = document.getElementById('sik-slider');
+const sikLabels  = ['Az','Orta','Çok'];
+const tavsiyeler = ['Başlangıç Paketi (6\'lı)','Aile Paketi (24\'lü)','Yıllık Depo (96\'lı)'];
+function updateMeter() {
+  const k = parseInt(kisiSlider.value);
+  const s = parseInt(sikSlider.value);
+  document.getElementById('kisi-val').textContent = k;
+  document.getElementById('sik-val').textContent  = sikLabels[s-1];
+  const rulo = k * s * 2;
+  const pct  = Math.min(Math.round((rulo / 48) * 100), 100);
+  document.getElementById('ihtiyac-fill').style.width = pct + '%';
+  document.getElementById('ihtiyac-text').textContent = rulo + ' rulo/ay';
+  const tvIdx = s <= 1 ? 0 : s === 2 ? 1 : 2;
+  document.getElementById('ihtiyac-tavsiye').innerHTML =
+    `Emin, sana <strong>${tavsiyeler[tvIdx]}</strong> öneriyoruz — tam ihtiyacın kadar!`;
+}
+kisiSlider.addEventListener('input', updateMeter);
+sikSlider.addEventListener('input',  updateMeter);
+
+// ======= AUTO MODAL (30sn sonra) =======
+setTimeout(() => {
+  if(!document.getElementById('modal').classList.contains('show')) openModal();
+}, 30000);
+
+// ======= MOBILE MENU =======
+function toggleMenu() {
+  const ul = document.querySelector('.nav-links');
+  if(!ul) return;
+  if(ul.style.display === 'flex') {
+    ul.style.display = 'none';
+  } else {
+    ul.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:64px;left:0;width:100%;background:#0a0a0a;padding:1rem 2rem;gap:.75rem;z-index:998;';
+  }
+}
+
+// ======= SCROLL-TO-TOP visibility =======
+window.addEventListener('scroll', () => {
+  document.getElementById('back-top').style.opacity = window.scrollY > 400 ? '1' : '0';
+});
+document.getElementById('back-top').style.opacity = '0';
+
+// ======= PERIODIC SHAKE on CTA =======
+setInterval(() => {
+  document.querySelectorAll('.hero-cta, .featured-btn').forEach(b => {
+    b.style.animation = 'shake .5s';
+    setTimeout(() => b.style.animation = '', 600);
+  });
+}, 6000);
+</script>
+</body>
+</html>
